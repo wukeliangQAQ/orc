@@ -1,0 +1,149 @@
+/* ==========================================
+   水印相机 - 全局 SCSS 变量与混入
+   ========================================== */
+
+// ---- 主色调 ----
+$primary-color: #2A6DFF;
+$primary-light: #5B8FFF;
+$primary-dark: #1A50CC;
+$primary-shadow: rgba(42, 109, 255, 0.35);
+
+// ---- 辅色 ----
+$secondary-color: #FFA726;
+$secondary-light: #FFB84D;
+$secondary-dark: #E69520;
+
+// ---- 背景色 ----
+$bg-color: #F5F7FA;
+$bg-secondary: #EEF1F6;
+
+// ---- 卡片 ----
+$card-bg: #FFFFFF;
+$card-bg-hover: #F8FAFF;
+
+// ---- 文字颜色 ----
+$text-primary: #1F2937;
+$text-secondary: #6B7280;
+$text-hint: #9CA3AF;
+$text-inverse: #FFFFFF;
+
+// ---- 边框颜色 ----
+$border-color: #E5E7EB;
+$border-light: #F3F4F6;
+
+// ---- 阴影 ----
+$shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+$shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+$shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.12);
+
+// ---- 状态色 ----
+$success-color: #10B981;
+$warning-color: #F59E0B;
+$error-color: #EF4444;
+$info-color: #3B82F6;
+
+// ---- 圆角 ----
+$radius-sm: 8rpx;
+$radius-md: 16rpx;
+$radius-lg: 24rpx;
+$radius-xl: 32rpx;
+$radius-full: 9999rpx;
+
+// ---- 间距 ----
+$spacing-xs: 8rpx;
+$spacing-sm: 16rpx;
+$spacing-md: 24rpx;
+$spacing-lg: 32rpx;
+$spacing-xl: 48rpx;
+$spacing-2xl: 64rpx;
+
+// ---- 字体大小 ----
+$font-xs: 20rpx;
+$font-sm: 24rpx;
+$font-base: 28rpx;
+$font-md: 32rpx;
+$font-lg: 36rpx;
+$font-xl: 40rpx;
+$font-2xl: 48rpx;
+$font-3xl: 56rpx;
+
+// ---- 动画曲线 ----
+$ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+$ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+$ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+// ---- z-index 层级 ----
+$z-dropdown: 100;
+$z-sticky: 200;
+$z-modal: 300;
+$z-toast: 400;
+$z-tooltip: 500;
+
+/* ---- 混入：Flex 居中 ---- */
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- 混入：单行省略 ---- */
+@mixin text-ellipsis {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ---- 混入：多行省略 ---- */
+@mixin text-ellipsis-multi($lines: 2) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: $lines;
+  overflow: hidden;
+}
+
+/* ---- 混入：毛玻璃 ---- */
+@mixin glass-effect($opacity: 0.8) {
+  background: rgba(255, 255, 255, $opacity);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+@mixin glass-dark($opacity: 0.6) {
+  background: rgba(0, 0, 0, $opacity);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+/* ---- 混入：安全区域 ---- */
+@mixin safe-area-bottom {
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@mixin safe-area-top {
+  padding-top: constant(safe-area-inset-top);
+  padding-top: env(safe-area-inset-top);
+}
+
+/* ---- 混入：渐变 ---- */
+@mixin gradient-primary {
+  background: linear-gradient(135deg, $primary-light 0%, $primary-dark 100%);
+}
+
+@mixin gradient-text {
+  background: linear-gradient(135deg, $primary-color 0%, $primary-light 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}

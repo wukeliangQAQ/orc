@@ -1,0 +1,23 @@
+{
+  "name": "watermark-camera",
+  "version": "1.0.0",
+  "description": "基于 Uni-app Vue3 的水印相机 App",
+  "scripts": {
+    "dev:app": "uni -p app",
+    "build:app": "uni build -p app",
+    "dev:h5": "uni",
+    "build:h5": "uni build"
+  },
+  "dependencies": {
+    "pinia": "^2.1.7",
+    "vue": "^3.4.0",
+    "@dcloudio/uni-app": "3.0.0-4030420240930001"
+  },
+  "devDependencies": {
+    "@dcloudio/types": "^3.4.0",
+    "@dcloudio/uni-app": "3.0.0-4030420240930001",
+    "@dcloudio/uni-components": "3.0.0-4030420240930001",
+    "@dcloudio/uni-ui": "^1.5.6",
+    "sass": "^1.77.0"
+  }
+}
